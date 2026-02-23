@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Профиль пользователя</title>
+</head>
+<body>
+  <h1>Ваш профиль</h1>
+  <p>Текущий email: <%= email %></p>
+  
+  <h2>Сменить email</h2>
+  <form action="<%= action %>" method="POST">
+    <% if (typeof csrfToken !== 'undefined') { %>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <% } %>
+    <input type="email" name="email" required>
+    <button type="submit">Обновить</button>
+  </form>
+
+  <hr>
+  <p>
+    <a href="/vuln">Vulnerable form</a> | <a href="/">Protected form</a>
+  </p>
+  <p>
+    Attack pages (open from file system to simulate cross-origin):
+    <a href="/attack/csrf-attack.html">CSRF attack (vulnerable)</a>
+    |
+    <a href="/attack/csrf-attack-protected.html">CSRF attack (protected)</a>
+  </p>
+</body>
+</html>
